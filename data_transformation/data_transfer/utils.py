@@ -66,7 +66,7 @@ class DataTransfer:
         :return: dataframe of the query results
         """
 
-        data = pd.read_sql(sql_query, self.target_connection, params=parameters)
+        data = pd.read_sql(sql_query, self.target_connection.connection, params=parameters)
         self.target_connection.commit()
         return data
 

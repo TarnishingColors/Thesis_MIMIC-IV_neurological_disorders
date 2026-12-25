@@ -13,7 +13,7 @@ from sklearn.preprocessing import LabelEncoder, MinMaxScaler
 from tensorflow.keras.models import Sequential
 from tensorflow.keras.layers import LSTM, Dense, Masking
 from tensorflow.keras.preprocessing.sequence import pad_sequences
-from tensorflow.keras.utils import to_categorical
+from sqlalchemy import text
 # pylint: enable=wrong-import-position
 
 
@@ -190,10 +190,6 @@ chartevent_tests = [
 
 
 def classify_los(los):
-    """
-    :param los: length of stay (in days)
-    :return: class (0 if stay is shorter than 2 days, 2 if stay is longer than a week, 1 otherwise)
-    """
     if los < 3:
         los = 0
     elif los < 8:
@@ -217,16 +213,15 @@ class LSTMModel:
         self.model = Sequential()
         self.model.add(Masking(mask_value=0.0, input_shape=(None, len(chartevent_tests)))) # Mask for variable-length sequences
         self.model.add(LSTM(128, return_sequences=False))
-        self.model.add(Dense(3, activation='softmax'))
-        self.model.compile(optimizer='adam', loss='categorical_crossentropy', metrics=['accuracy'])
+        self.model.add(Dense(1))
+        self.model.compile(optimizer='adam', loss='mean_squared_error')
         self.scaler = MinMaxScaler()
         self.chartevent_tests = chartevent_tests
         self.dt = DataTransfer(connection)
 
     def read_transform_data(
             self,
-            df: pd.DataFrame,
-            with_sliding_window: bool = False,
+            df: pd.DataFrame, with_sliding_window: bool = False,
             size: int = 256,
             step: int = 128,
             classification: bool = True
@@ -292,8 +287,6 @@ class LSTMModel:
 
         sequences = pad_sequences(sequences, dtype='float32', padding='post')
 
-        los_targets = to_categorical(los_targets, num_classes=3)
-
         return np.array(sequences), np.array(los_targets)
 
     def split_data(self, X, y, test_size=0.2) -> List:
@@ -322,4 +315,4 @@ class LSTMModel:
         :return: list of predictions
         """
 
-        return np.argmax(self.model.predict(X_test), axis=1)
+        return self.model.predict(X_test)
