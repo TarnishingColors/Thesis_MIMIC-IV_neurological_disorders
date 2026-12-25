@@ -1,3 +1,6 @@
+"""Build the mart admissions dataset by joining aggregated labevents."""
+# pylint: disable=duplicate-code
+
 import configparser
 from ..data_transfer.utils import Connection, DataTransfer
 

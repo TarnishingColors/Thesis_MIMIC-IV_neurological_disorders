@@ -1,3 +1,5 @@
+"""Create the mart.d_valueuom view mapping lab item labels to units."""
+
 import configparser
 from ..data_transfer.utils import Connection, DataTransfer
 

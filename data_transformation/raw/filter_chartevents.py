@@ -1,7 +1,12 @@
-import pandas as pd
+"""Filter raw chartevents CSV rows for target neurological admissions."""
+# pylint: disable=duplicate-code
+
 import configparser
-from ..data_transfer.utils import Connection, DataTransfer, filter_matching_rows
+
+import pandas as pd
 from sqlalchemy import text
+
+from ..data_transfer.utils import Connection, DataTransfer, filter_matching_rows
 
 
 config = configparser.ConfigParser()

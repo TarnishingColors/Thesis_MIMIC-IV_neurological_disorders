@@ -1,9 +1,12 @@
-import yaml
-from atlassian import Confluence
+"""Generate Confluence documentation pages from the YAML data catalog."""
+
 import os
 
+import yaml
+from atlassian import Confluence
 
-with open("database_schema/data_catalog.yml") as f:
+
+with open("database_schema/data_catalog.yml", encoding="utf-8") as f:
     catalog = yaml.safe_load(f)
 
 confluence = Confluence(

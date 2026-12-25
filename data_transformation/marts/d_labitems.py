@@ -1,3 +1,6 @@
+"""Create the mart.d_labitems view containing selected laboratory items."""
+# pylint: disable=duplicate-code
+
 import configparser
 from ..data_transfer.utils import Connection, DataTransfer
 

@@ -1,3 +1,6 @@
+"""Create and populate the weekly-partitioned ods.chartevents_grouped table."""
+# pylint: disable=duplicate-code
+
 import configparser
 from data_transformation.data_transfer.utils import Connection, DataTransfer
 

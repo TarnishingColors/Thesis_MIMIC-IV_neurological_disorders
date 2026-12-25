@@ -10,9 +10,11 @@ import pandas as pd
 import numpy as np
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import LabelEncoder, MinMaxScaler
+# pylint: disable=no-name-in-module
 from tensorflow.keras.models import Sequential
 from tensorflow.keras.layers import LSTM, Dense, Masking
 from tensorflow.keras.preprocessing.sequence import pad_sequences
+# pylint: enable=no-name-in-module
 from sqlalchemy import text
 # pylint: enable=wrong-import-position
 
@@ -190,6 +192,7 @@ chartevent_tests = [
 
 
 def classify_los(los):
+    """Map length of stay in days into three discrete classes (0, 1, 2)."""
     if los < 3:
         los = 0
     elif los < 8:

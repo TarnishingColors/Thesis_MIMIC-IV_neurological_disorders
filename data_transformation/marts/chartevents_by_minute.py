@@ -1,3 +1,6 @@
+"""Resample grouped chartevents onto a per-minute grid in mart.chartevents_by_minute."""
+# pylint: disable=duplicate-code
+
 import configparser
 from ..data_transfer.utils import Connection, DataTransfer
 
